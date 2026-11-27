@@ -65,7 +65,7 @@ const playlistData = [
     file: "Yel - GHOST.mp3",
     title: "GHOST",
     artist: "Yel",
-    album: "GHOST"
+    album: "PRAISE"
   },
   {
     file: "DIMO REX - SAY MY NAME.mp3",
@@ -114,6 +114,66 @@ const playlistData = [
     title: "Na Para Bang",
     artist: "Mariah Deborah",
     album: "Na Para Bang"
+  },
+  {
+    file: "aespa - KISS N TELL.mp3",
+    title: "KISS N TELL",
+    artist: "aespa",
+    album: "Kiss n Tell"
+  },
+  {
+    file: "BROCKHAMPTON, Dua Lipa - SUGAR (Remix) [feat. Dua Lipa].mp3",
+    title: "SUGAR (Remix)",
+    artist: "BROCKHAMPTON, Dua Lipa",
+    album: "SUGAR (Remix) [feat. Dua Lipa] - Single"
+  },
+  {
+    file: "Ciaran - Houston.mp3",
+    title: "Houston",
+    artist: "Ciarán",
+    album: "Róisín"
+  },
+  {
+    file: "Hev Abi, NJ, MANILA GREY - FADED OFF.mp3",
+    title: "FADED OFF",
+    artist: "Hev Abi, NJ, MANILA GREY",
+    album: "MADUMING TIMOG"
+  },
+  {
+    file: "JHIN - Heavenmade.mp3",
+    title: "Heavenmade",
+    artist: "JHIN",
+    album: "Heavenmade - Single"
+  },
+  {
+    file: "keshi - WANTCHU.mp3",
+    title: "WANTCHU",
+    artist: "keshi",
+    album: "WANTCHU - Single"
+  },
+  {
+    file: "LNGSHOT - Beep Beep.mp3",
+    title: "Beep Beep",
+    artist: "LNGSHOT",
+    album: "S.W.I.S.H. - EP"
+  },
+  {
+    file: "LNGSHOT - Never Let Go.mp3",
+    title: "Never Let Go",
+    artist: "LNGSHOT",
+    album: "SHOT CALLERS - EP"
+  },
+  {
+    file: "Taylor Swift - right where you left me - bonus track.mp3",
+    title: "right where you left me",
+    artist: "Taylor Swift",
+    album: "evermore (deluxe version)"
+  },
+  {
+    file: "Yel - ALMOND JOY.mp3",
+    title: "ALMOND JOY",
+    artist: "Yel",
+    album: "PRAISE"
   }
 ];
 
@@ -612,53 +672,4 @@ function render(rows) {
                   const cleanUrl = u.trim().replace(/['"]/g, '');
                   const btn = document.createElement('button');
                   btn.className = 'btn-link';
-                  btn.style.cssText = 'margin: 3px 0; display: block;';
-                  btn.innerText = `OPEN ${idx + 1}`;
-                  btn.onclick = () => confirmMaterial(cleanUrl, r[14] || 'Material', fullTimeStr, r[9], r[5]);
-                  cellTd.appendChild(btn);
-                });
-              }
-            }, 0);
-          } else {
-            html += `<td>-</td>`;
-          }
-        } else {
-          html += `<td>-</td>`;
-        }
-      } else if (i === 16) { 
-        if (content.startsWith('http')) {
-          const btnId = `feedback-btn-${rowIndex}`;
-          html += `<td><button id="${btnId}" class="btn-link">OPEN</button></td>`;
-          setTimeout(() => {
-            const btn = document.getElementById(btnId);
-            if (btn) btn.onclick = () => confirmGenericLink(content, 'Feedback Link');
-          }, 0);
-        } else {
-          html += `<td>No Feedback</td>`;
-        }
-      } else if (i === 17) { 
-        if (content.startsWith('http')) {
-          const btnId = `urllink-btn-${rowIndex}`;
-          html += `<td><button id="${btnId}" class="btn-link">OPEN</button></td>`;
-          setTimeout(() => {
-            const btn = document.getElementById(btnId);
-            if (btn) btn.onclick = () => confirmGenericLink(content, 'Meeting Link');
-          }, 0);
-        } else {
-          html += `<td>-</td>`;
-        }
-      } else if (content.startsWith('http')) { 
-        const btnId = `generic-btn-${rowIndex}-${i}`;
-        html += `<td><button id="${btnId}" class="btn-link">LINK</button></td>`;
-        setTimeout(() => {
-          const btn = document.getElementById(btnId);
-          if (btn) btn.onclick = () => confirmMeeting(content, fullTimeStr, r[9], r[5]);
-        }, 0);
-      } else { 
-        html += `<td ${boldClass}>${content || "-"}</td>`; 
-      }
-    });
-    html += '</tr>';
-  });
-  document.getElementById('results').innerHTML = html + '</tbody></table>';
-}
+                  btn.style
