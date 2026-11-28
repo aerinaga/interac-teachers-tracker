@@ -173,7 +173,7 @@ body {
   box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
-/* Apple Music Dark Audio Player Card (Top Right Position, Compact Size) */
+/* Apple Music Dark Audio Player Card (Compact Size, Larger Transport Buttons) */
 .audio-player-card {
   --player-primary: #1a2436;
   --player-secondary: #12151c;
@@ -182,9 +182,9 @@ body {
   position: absolute;
   top: 10px;
   right: 15px;
-  width: 214px;
-  padding: 11px;
-  border-radius: 20px;
+  width: 196px;
+  padding: 10px;
+  border-radius: 18px;
   background-color: var(--player-secondary);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
@@ -233,7 +233,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 /* Full-Width Track Selector */
@@ -244,10 +244,10 @@ body {
 
 .track-select {
   width: 100%;
-  padding: 6px 24px 6px 10px;
-  border-radius: 10px;
+  padding: 5px 22px 5px 9px;
+  border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #f5f5f7;
   background-color: rgba(28, 30, 38, 0.72);
@@ -277,20 +277,20 @@ body {
 
 .select-chevron {
   position: absolute;
-  right: 9px;
+  right: 8px;
   top: 50%;
-  transform: translateY(-56%);
-  font-size: 12px;
-  font-weight: 700;
+  transform: translateY(-50%);
   color: rgba(255, 255, 255, 0.72);
   pointer-events: none;
+  display: flex;
+  align-items: center;
 }
 
-/* Enlarged Square Album Art Display */
+/* Square Album Art Display */
 .album-art-wrapper {
-  width: 148px;
-  height: 148px;
-  border-radius: 14px;
+  width: 132px;
+  height: 132px;
+  border-radius: 13px;
   overflow: hidden;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
   background-color: #1c1c1e;
@@ -314,7 +314,7 @@ body {
 }
 
 .track-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: #ffffff;
   white-space: nowrap;
@@ -324,7 +324,7 @@ body {
 }
 
 .track-artist {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
@@ -333,7 +333,7 @@ body {
 }
 
 .track-album {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.52);
   white-space: nowrap;
@@ -346,12 +346,12 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .progress-bar-container {
   width: 100%;
-  padding: 4px 0;
+  padding: 3px 0;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -360,7 +360,7 @@ body {
 .progress-bar-track {
   position: relative;
   width: 100%;
-  height: 4px;
+  height: 3.5px;
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.2);
 }
@@ -377,8 +377,8 @@ body {
   position: absolute;
   top: 50%;
   left: 0%;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background-color: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
@@ -393,25 +393,25 @@ body {
 .progress-times {
   display: flex;
   justify-content: space-between;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.62);
   font-variant-numeric: tabular-nums;
 }
 
-/* Player Transport Controls */
+/* Player Transport Controls (Slightly Larger Buttons) */
 .player-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0 2px;
+  padding: 1px 0;
 }
 
 .transport-btn {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.8);
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -424,21 +424,19 @@ body {
 }
 
 .transport-btn.secondary-btn {
-  width: 26px;
-  height: 26px;
-  font-size: 12px;
+  width: 30px;
+  height: 30px;
 }
 
 .transport-btn.nav-btn {
-  width: 30px;
-  height: 30px;
-  font-size: 13px;
+  width: 34px;
+  height: 34px;
   color: #ffffff;
 }
 
 .transport-btn:hover {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .transport-btn:active {
@@ -447,14 +445,14 @@ body {
 
 .transport-btn.active {
   color: var(--player-accent);
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .loop-one-badge {
   position: absolute;
-  top: 1px;
-  right: 2px;
-  font-size: 7px;
+  top: 2px;
+  right: 3px;
+  font-size: 7.5px;
   font-weight: 800;
   line-height: 1;
   color: var(--player-accent);
@@ -465,10 +463,8 @@ body {
   color: #111318;
   border: none;
   border-radius: 50%;
-  width: 34px;
-  height: 34px;
-  font-size: 12px;
-  font-weight: 800;
+  width: 38px;
+  height: 38px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -490,20 +486,19 @@ body {
 .audio-volume-wrapper {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: 100%;
   justify-content: center;
-  padding-top: 2px;
 }
 
 .volume-icon {
-  font-size: 11px;
   color: rgba(255, 255, 255, 0.72);
-  line-height: 1;
+  display: flex;
+  align-items: center;
 }
 
 .volume-slider {
-  width: 112px;
+  width: 104px;
   height: 4px;
   accent-color: #ffffff;
   cursor: pointer;
