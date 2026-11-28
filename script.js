@@ -6,6 +6,11 @@ const months = ["January", "February", "March", "April", "May", "June", "July", 
 const DEFAULT_COVER = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><rect width='200' height='200' fill='%231c1c1e'/><text x='50%' y='50%' fill='%23ffffff' font-size='24' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'>🎵</text></svg>";
 const DEFAULT_BG_COVER = "JP%20Logo.png";
 
+// Apple Music-style SVG Icons
+const PLAY_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8a1 1 0 0 1 1.52-.85l11 7.2a1 1 0 0 1 0 1.7l-11 7.2A1 1 0 0 1 7.5 19.2V4.8z"/></svg>`;
+const PAUSE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>`;
+const LOOP_ICON_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>`;
+
 // --- PLAYLIST CONFIGURATION ---
 const playlistData = [
   {
@@ -197,12 +202,19 @@ window.onload = function() {
     noteElem.innerHTML = `Displaying lessons from <b>${today.getDate()} ${months[today.getMonth()]}</b> to <b>${future.getDate()} ${months[future.getMonth()]}</b>`;
   }
   
+  setPlayButtonState(false);
   updateLoopButtonUI();
   updateShuffleButtonUI();
   initAudioPlaylist();
 };
 
 // --- AUDIO PLAYER SYSTEM ---
+
+function setPlayButtonState(isPlaying) {
+  const playBtn = document.getElementById('audio-play-btn');
+  if (!playBtn) return;
+  playBtn.innerHTML = isPlaying ? PAUSE_ICON_SVG : PLAY_ICON_SVG;
+}
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -344,7 +356,6 @@ function applyCoverTheme(imgElem, coverUrl) {
     card.style.setProperty('--player-secondary', `rgb(${secR}, ${secG}, ${secB})`);
     card.style.setProperty('--player-accent', `rgb(${accR}, ${accG}, ${accB})`);
   } catch (err) {
-    // Fallback gracefully if an external host omits CORS headers for canvas reads
     applyDefaultPlayerPalette();
   }
 }
@@ -368,8 +379,8 @@ function updateLoopButtonUI() {
 
   btn.classList.toggle('active', loopMode !== 'off');
   btn.innerHTML = loopMode === 'one'
-    ? '🔁<span class="loop-one-badge">1</span>'
-    : '🔁';
+    ? `${LOOP_ICON_SVG}<span class="loop-one-badge">1</span>`
+    : LOOP_ICON_SVG;
 
   if (loopMode === 'off') {
     btn.title = 'Loop Mode: Off';
@@ -435,7 +446,6 @@ function getPrevTrackIndex(fromIndex) {
 
 function playNextTrack() {
   const player = document.getElementById('main-audio-player');
-  const playBtn = document.getElementById('audio-play-btn');
   const nextIdx = getNextTrackIndex(currentTrackIndex);
 
   if (nextIdx !== -1) {
@@ -446,7 +456,7 @@ function playNextTrack() {
       player.currentTime = 0;
       updateProgressUI();
     }
-    if (playBtn) playBtn.innerText = '▶';
+    setPlayButtonState(false);
   }
 }
 
@@ -574,7 +584,6 @@ function updateTrackUIIfActive(index) {
 
 function loadTrackIntoUI(index, autoPlay = false) {
   const player = document.getElementById('main-audio-player');
-  const playBtn = document.getElementById('audio-play-btn');
   const selectElem = document.getElementById('audio-track-select');
   const info = trackMetadataCache[index];
 
@@ -600,20 +609,19 @@ function loadTrackIntoUI(index, autoPlay = false) {
 
     if (autoPlay) {
       player.play().then(() => {
-        if (playBtn) playBtn.innerText = '⏸';
+        setPlayButtonState(true);
       }).catch(e => {
         console.warn("Autoplay blocked:", e);
-        if (playBtn) playBtn.innerText = '▶';
+        setPlayButtonState(false);
       });
-    } else if (playBtn) {
-      playBtn.innerText = '▶';
+    } else {
+      setPlayButtonState(false);
     }
   }
 }
 
 function toggleAudioPlay() {
   const player = document.getElementById('main-audio-player');
-  const playBtn = document.getElementById('audio-play-btn');
   const selectElem = document.getElementById('audio-track-select');
 
   if (!player) return;
@@ -626,13 +634,13 @@ function toggleAudioPlay() {
 
   if (player.paused) {
     player.play().then(() => {
-      if (playBtn) playBtn.innerText = '⏸';
+      setPlayButtonState(true);
     }).catch(e => {
       console.warn("Playback error:", e);
     });
   } else {
     player.pause();
-    if (playBtn) playBtn.innerText = '▶';
+    setPlayButtonState(false);
   }
 }
 
@@ -648,18 +656,17 @@ function setAudioVolume(val) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const player = document.getElementById('main-audio-player');
-  const playBtn = document.getElementById('audio-play-btn');
 
   if (player) {
     player.addEventListener('loadedmetadata', updateProgressUI);
     player.addEventListener('timeupdate', updateProgressUI);
 
     player.addEventListener('play', () => {
-      if (playBtn) playBtn.innerText = '⏸';
+      setPlayButtonState(true);
     });
 
     player.addEventListener('pause', () => {
-      if (playBtn) playBtn.innerText = '▶';
+      setPlayButtonState(false);
     });
 
     player.addEventListener('ended', () => {
@@ -675,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         player.currentTime = 0;
         updateProgressUI();
-        if (playBtn) playBtn.innerText = '▶';
+        setPlayButtonState(false);
       }
     });
   }
