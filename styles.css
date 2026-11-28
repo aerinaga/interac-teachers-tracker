@@ -173,35 +173,129 @@ body {
   box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
-/* Compact Square Audio Player Card (Top Right Position) */
+/* Apple Music Dark Audio Player Card (Top Right Position, Compact Size) */
 .audio-player-card {
+  --player-primary: #1a2436;
+  --player-secondary: #12151c;
+  --player-accent: #fa5c7c;
+
   position: absolute;
   top: 10px;
   right: 15px;
-  width: 185px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 18px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 214px;
+  padding: 11px;
+  border-radius: 20px;
+  background-color: var(--player-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 8px;
+  overflow: hidden;
   z-index: 10;
+  color: #ffffff;
+  transition: background-color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
 }
 
-/* Album Art Display */
-.album-art-wrapper {
-  width: 95px;
-  height: 95px;
-  border-radius: 12px;
+/* Blurred Cover Art Layer */
+.player-bg-layer {
+  position: absolute;
+  inset: -24px;
+  background-image: var(--player-bg-image, url("JP%20Logo.png"));
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.55) brightness(0.72);
+  transform: scale(1.15);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-image 0.5s ease, opacity 0.5s ease;
+}
+
+/* Dynamic Tinted Dark Glass Overlay for Contrast */
+.player-tint-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 18%, var(--player-primary) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(16, 18, 24, 0.45) 0%, rgba(12, 14, 20, 0.82) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.6s ease;
+}
+
+/* Foreground Content Wrapper */
+.player-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Full-Width Track Selector */
+.track-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.track-select {
+  width: 100%;
+  padding: 6px 24px 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+  color: #f5f5f7;
+  background-color: rgba(28, 30, 38, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  white-space: nowrap;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  background-color: #f2f2f7;
+  text-overflow: ellipsis;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.track-select:hover,
+.track-select:focus {
+  background-color: rgba(44, 47, 58, 0.88);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.track-select option {
+  background-color: #1c1c1e;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.select-chevron {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-56%);
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+/* Enlarged Square Album Art Display */
+.album-art-wrapper {
+  width: 148px;
+  height: 148px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
+  background-color: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
 }
 
 .album-art-img {
@@ -222,16 +316,17 @@ body {
 .track-title {
   font-size: 13px;
   font-weight: 800;
-  color: #1c1c1e;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  letter-spacing: -0.15px;
 }
 
 .track-artist {
   font-size: 11px;
   font-weight: 700;
-  color: #3a3a3c;
+  color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -240,76 +335,177 @@ body {
 .track-album {
   font-size: 10px;
   font-weight: 600;
-  color: #8e8e93;
+  color: rgba(255, 255, 255, 0.52);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Player Controls */
+/* Progress Bar & Timestamps */
+.progress-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  padding: 4px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.progress-bar-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background-color: #ffffff;
+  transition: width 0.1s linear, background-color 0.4s ease;
+}
+
+.progress-bar-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: transform 0.15s ease, left 0.1s linear;
+}
+
+.progress-bar-container:hover .progress-bar-thumb {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Player Transport Controls */
 .player-controls {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
   width: 100%;
+  padding: 0 2px;
+}
+
+.transport-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, color 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+  padding: 0;
+  position: relative;
+}
+
+.transport-btn.secondary-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+
+.transport-btn.nav-btn {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.transport-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.transport-btn:active {
+  transform: scale(0.92);
+}
+
+.transport-btn.active {
+  color: var(--player-accent);
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.loop-one-badge {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 7px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--player-accent);
 }
 
 .audio-btn {
-  background-color: #007aff;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #111318;
   border: none;
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  font-size: 11px;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.3);
-  transition: transform 0.1s ease, background-color 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, background-color 0.2s ease;
   flex-shrink: 0;
 }
 
 .audio-btn:hover {
-  background-color: #0056b3;
+  background-color: #f2f2f7;
 }
 
 .audio-btn:active {
-  transform: scale(0.95);
-}
-
-.track-select {
-  padding: 4px;
-  border-radius: 6px;
-  border: 1px solid #c7c7cc;
-  font-size: 11px;
-  font-weight: 700;
-  color: #1c1c1e;
-  background-color: #ffffff;
-  outline: none;
-  cursor: pointer;
-  max-width: 110px;
+  transform: scale(0.94);
 }
 
 /* Volume Bar */
 .audio-volume-wrapper {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   width: 100%;
   justify-content: center;
+  padding-top: 2px;
 }
 
 .volume-icon {
   font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1;
 }
 
 .volume-slider {
-  width: 90px;
-  accent-color: #007aff;
+  width: 112px;
+  height: 4px;
+  accent-color: #ffffff;
   cursor: pointer;
 }
 
