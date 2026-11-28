@@ -24,32 +24,74 @@
       <h2>INTERAC LESSON TEACHERS TRACKER</h2>
       <p id="date-range-note"></p>
       
-      <!-- Mini Square Audio Player Widget -->
-      <div class="audio-player-card">
-        <div class="album-art-wrapper">
-          <img id="album-art" src="JP%20Logo.png" alt="Album Cover" class="album-art-img">
-        </div>
-        
-        <div class="player-info">
-          <span id="track-title" class="track-title">Loading...</span>
-          <span id="track-artist" class="track-artist">Artist</span>
-          <span id="track-album" class="track-album">Album</span>
-        </div>
+      <!-- Apple Music Dark Audio Player Widget -->
+      <div class="audio-player-card" id="audio-player-card">
+        <!-- Blurred Cover Art & Dynamic Tinted Glass Layers -->
+        <div class="player-bg-layer" id="player-bg-layer"></div>
+        <div class="player-tint-layer" id="player-tint-layer"></div>
 
-        <div class="player-controls">
-          <button id="audio-play-btn" class="audio-btn" onclick="toggleAudioPlay()">▶</button>
+        <div class="player-content">
+          <!-- Top Full-Width Track Selector -->
+          <div class="track-select-wrapper">
+            <select id="audio-track-select" class="track-select" aria-label="Select track" onchange="onTrackSelectChange(this)">
+              <!-- Populated dynamically from script.js playlist array -->
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </div>
+
+          <!-- Enlarged Square Album Artwork -->
+          <div class="album-art-wrapper">
+            <img id="album-art" src="JP%20Logo.png" alt="Album Cover" class="album-art-img" crossorigin="anonymous">
+          </div>
           
-          <select id="audio-track-select" class="track-select" onchange="onTrackSelectChange(this)">
-            <!-- Populated dynamically from script.js playlist array -->
-          </select>
+          <!-- Track Metadata -->
+          <div class="player-info">
+            <span id="track-title" class="track-title">Loading...</span>
+            <span id="track-artist" class="track-artist">Artist</span>
+            <span id="track-album" class="track-album">Album</span>
+          </div>
+
+          <!-- Progress Bar & Timestamps -->
+          <div class="progress-section">
+            <div class="progress-bar-container" id="progress-bar-container" onclick="seekAudio(event)">
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                <div class="progress-bar-thumb" id="progress-bar-thumb"></div>
+              </div>
+            </div>
+            <div class="progress-times">
+              <span id="current-time">0:00</span>
+              <span id="duration-time">0:00</span>
+            </div>
+          </div>
+
+          <!-- Playback Controls: Shuffle, Prev, Play/Pause, Next, Loop -->
+          <div class="player-controls">
+            <button type="button" id="audio-shuffle-btn" class="transport-btn secondary-btn" title="Shuffle" aria-label="Toggle Shuffle" onclick="toggleShuffle()">
+              ⇄
+            </button>
+            <button type="button" id="audio-prev-btn" class="transport-btn nav-btn" title="Previous Track" aria-label="Previous Track" onclick="playPrevTrack()">
+              ⏮
+            </button>
+            <button type="button" id="audio-play-btn" class="audio-btn" title="Play / Pause" aria-label="Play or Pause" onclick="toggleAudioPlay()">
+              ▶
+            </button>
+            <button type="button" id="audio-next-btn" class="transport-btn nav-btn" title="Next Track" aria-label="Next Track" onclick="playNextTrack()">
+              ⏭
+            </button>
+            <button type="button" id="audio-loop-btn" class="transport-btn secondary-btn" title="Loop Mode: Off" aria-label="Cycle Loop Mode" onclick="cycleLoopMode()">
+              🔁
+            </button>
+          </div>
+
+          <!-- Volume Control -->
+          <div class="audio-volume-wrapper">
+            <span class="volume-icon" aria-hidden="true">🔊</span>
+            <input type="range" id="audio-volume" class="volume-slider" min="0" max="1" step="0.02" value="0.5" aria-label="Volume" oninput="setAudioVolume(this.value)">
+          </div>
         </div>
 
-        <div class="audio-volume-wrapper">
-          <span class="volume-icon">🔊</span>
-          <input type="range" id="audio-volume" class="volume-slider" min="0" max="1" step="0.05" value="0.5" oninput="setAudioVolume(this.value)">
-        </div>
-
-        <audio id="main-audio-player" preload="none"></audio>
+        <audio id="main-audio-player" preload="metadata"></audio>
       </div>
 
       <div class="search-box">
