@@ -672,4 +672,53 @@ function render(rows) {
                   const cleanUrl = u.trim().replace(/['"]/g, '');
                   const btn = document.createElement('button');
                   btn.className = 'btn-link';
-                  btn.style
+                  btn.style.cssText = 'margin: 3px 0; display: block;';
+                  btn.innerText = `OPEN ${idx + 1}`;
+                  btn.onclick = () => confirmMaterial(cleanUrl, r[14] || 'Material', fullTimeStr, r[9], r[5]);
+                  cellTd.appendChild(btn);
+                });
+              }
+            }, 0);
+          } else {
+            html += `<td>-</td>`;
+          }
+        } else {
+          html += `<td>-</td>`;
+        }
+      } else if (i === 16) { 
+        if (content.startsWith('http')) {
+          const btnId = `feedback-btn-${rowIndex}`;
+          html += `<td><button id="${btnId}" class="btn-link">OPEN</button></td>`;
+          setTimeout(() => {
+            const btn = document.getElementById(btnId);
+            if (btn) btn.onclick = () => confirmGenericLink(content, 'Feedback Link');
+          }, 0);
+        } else {
+          html += `<td>No Feedback</td>`;
+        }
+      } else if (i === 17) { 
+        if (content.startsWith('http')) {
+          const btnId = `urllink-btn-${rowIndex}`;
+          html += `<td><button id="${btnId}" class="btn-link">OPEN</button></td>`;
+          setTimeout(() => {
+            const btn = document.getElementById(btnId);
+            if (btn) btn.onclick = () => confirmGenericLink(content, 'Meeting Link');
+          }, 0);
+        } else {
+          html += `<td>-</td>`;
+        }
+      } else if (content.startsWith('http')) { 
+        const btnId = `generic-btn-${rowIndex}-${i}`;
+        html += `<td><button id="${btnId}" class="btn-link">LINK</button></td>`;
+        setTimeout(() => {
+          const btn = document.getElementById(btnId);
+          if (btn) btn.onclick = () => confirmMeeting(content, fullTimeStr, r[9], r[5]);
+        }, 0);
+      } else { 
+        html += `<td ${boldClass}>${content || "-"}</td>`; 
+      }
+    });
+    html += '</tr>';
+  });
+  document.getElementById('results').innerHTML = html + '</tbody></table>';
+}
