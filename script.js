@@ -29,7 +29,8 @@ const playlistData = [
     file: "MAX, keshi - IT'S YOU (feat. keshi).mp3",
     title: "IT'S YOU (feat. keshi)",
     artist: "MAX, keshi",
-    album: "LOVE IN STEREO"
+    album: "LOVE IN STEREO",
+    searchQuery: "MAX keshi IT'S YOU"
   },
   {
     file: "Mk.gee - I Want.mp3",
@@ -131,13 +132,15 @@ const playlistData = [
     file: "Ciaran - Houston.mp3",
     title: "Houston",
     artist: "Ciarán",
-    album: "Róisín"
+    album: "Róisín",
+    coverUrl: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/89/2c/fd/892cfd2c-9b98-ef1c-8ce6-5f828eede81d/5054429212549.png/316x316bb.webp"
   },
   {
     file: "Hev Abi, NJ, MANILA GREY - FADED OFF.mp3",
     title: "FADED OFF",
     artist: "Hev Abi, NJ, MANILA GREY",
-    album: "MADUMING TIMOG"
+    album: "MADUMING TIMOG",
+    coverUrl: "https://i.scdn.co/image/ab67616d0000b273199b7709a9e970765e911943"
   },
   {
     file: "JHIN - Heavenmade.mp3",
@@ -210,7 +213,8 @@ function initAudioPlaylist() {
       title: track.title,
       artist: track.artist,
       album: track.album,
-      coverUrl: track.coverUrl || DEFAULT_COVER
+      coverUrl: track.coverUrl || DEFAULT_COVER,
+      searchQuery: track.searchQuery || `${track.artist} ${track.title}`
     };
 
     trackMetadataCache[index] = trackInfo;
@@ -236,7 +240,7 @@ function fetchMetadataFromAPI(index) {
   const info = trackMetadataCache[index];
   if (!info) return;
 
-  const term = encodeURIComponent(`${info.artist} ${info.title}`);
+  const term = encodeURIComponent(info.searchQuery);
   const queryUrl = `https://itunes.apple.com/search?term=${term}&entity=song&limit=1`;
 
   fetch(queryUrl)
@@ -244,7 +248,7 @@ function fetchMetadataFromAPI(index) {
     .then(data => {
       if (data && data.results && data.results.length > 0) {
         const result = data.results[0];
-        if (result.artworkUrl100) {
+        if (result.artworkUrl100 && !playlistData[index].coverUrl) {
           info.coverUrl = result.artworkUrl100.replace('100x100bb', '600x600bb');
         }
         if (result.collectionName && info.album === info.title) {
